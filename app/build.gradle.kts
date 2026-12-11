@@ -1,3 +1,5 @@
+import org.gradle.api.GradleException
+
 plugins {
   alias(libs.plugins.android.application)
   alias(libs.plugins.kotlin.compose)
@@ -24,11 +26,38 @@ android {
   // and updating Android apps in AI Studio.
   signingConfigs {
     create("release") {
-      val keystorePath = System.getenv("KEYSTORE_PATH") ?: "${rootDir}/my-upload-key.jks"
-      storeFile = file(keystorePath)
-      storePassword = System.getenv("STORE_PASSWORD")
-      keyAlias = "upload"
-      keyPassword = System.getenv("KEY_PASSWORD")
+      val isReleaseTask = gradle.startParameter.taskNames.any {
+        it.contains("Release", ignoreCase = true)
+      }
+      val keystorePathEnv = System.getenv("KEYSTORE_PATH")
+      val storePasswordEnv = System.getenv("STORE_PASSWORD")
+      val keyPasswordEnv = System.getenv("KEY_PASSWORD")
+      val keyAliasEnv = System.getenv("KEY_ALIAS")
+      val resolvedKeystorePath = keystorePathEnv ?: "${rootDir}/my-upload-key.jks"
+
+      if (isReleaseTask) {
+        val missingVars = buildList {
+          if (keystorePathEnv.isNullOrBlank() && !file(resolvedKeystorePath).exists()) {
+            add("KEYSTORE_PATH")
+          }
+          if (storePasswordEnv.isNullOrBlank()) add("STORE_PASSWORD")
+          if (keyPasswordEnv.isNullOrBlank()) add("KEY_PASSWORD")
+          if (keyAliasEnv.isNullOrBlank()) add("KEY_ALIAS")
+        }
+        if (missingVars.isNotEmpty()) {
+          throw GradleException(
+            "Missing required release signing environment variable(s): ${missingVars.joinToString(", ")}"
+          )
+        }
+        if (!file(resolvedKeystorePath).exists()) {
+          throw GradleException("Release keystore file not found at KEYSTORE_PATH: $resolvedKeystorePath")
+        }
+      }
+
+      storeFile = file(resolvedKeystorePath)
+      storePassword = storePasswordEnv
+      keyAlias = keyAliasEnv ?: "upload"
+      keyPassword = keyPasswordEnv
     }
     create("debugConfig") {
       storeFile = file("${rootDir}/debug.keystore")

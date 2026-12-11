@@ -123,7 +123,7 @@ object ExtractorMapper {
     }
 
     private fun mapVideoStream(stream: VideoStream, isVideoOnly: Boolean): VideoStreamOption? {
-        val url = stream.content?.takeIf { it.isNotBlank() } ?: return null
+        val url = stream.content.takeIf { it.isNotBlank() } ?: return null
         val resolution = stream.resolution.orEmpty().ifBlank { "${stream.height}p" }
         val height = parseHeight(resolution, stream.height)
         return VideoStreamOption(
@@ -142,7 +142,7 @@ object ExtractorMapper {
     }
 
     private fun mapAudioStream(stream: AudioStream): AudioStreamOption? {
-        val url = stream.content?.takeIf { it.isNotBlank() } ?: return null
+        val url = stream.content.takeIf { it.isNotBlank() } ?: return null
         return AudioStreamOption(
             itag = stream.itag,
             url = url,
@@ -158,7 +158,7 @@ object ExtractorMapper {
     }
 
     private fun mapSubtitle(sub: SubtitlesStream): SubtitleOption? {
-        val url = sub.content?.takeIf { it.isNotBlank() } ?: return null
+        val url = sub.content.takeIf { it.isNotBlank() } ?: return null
         val locale = sub.locale ?: Locale.ENGLISH
         return SubtitleOption(
             languageCode = sub.languageTag.orEmpty().ifBlank { locale.language },
@@ -175,7 +175,7 @@ object ExtractorMapper {
             authorName = item.uploaderName.orEmpty(),
             authorAvatarUrl = bestImageUrl(item.uploaderAvatars),
             authorUrl = item.uploaderUrl.orEmpty(),
-            text = item.commentText?.content.orEmpty(),
+            text = item.commentText.content.orEmpty(),
             likeCount = item.likeCount,
             publishedTimeText = item.textualUploadDate.orEmpty(),
             isHearted = item.isHeartedByUploader,

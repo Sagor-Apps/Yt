@@ -24,6 +24,7 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.PlaylistPlay
 import androidx.compose.material.icons.filled.CleaningServices
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Download
@@ -31,7 +32,6 @@ import androidx.compose.material.icons.filled.DragHandle
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.FileDownload
 import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.filled.PlaylistPlay
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Shuffle
 import androidx.compose.material.icons.filled.Sync
@@ -172,7 +172,7 @@ fun PlaylistDetailScreen(
                             selected.forEach { onPlayNext(with(viewModel) { it.toVideoItem() }) }
                             multiSelectIds = emptySet()
                         }) {
-                            Icon(Icons.Default.PlaylistPlay, contentDescription = "Bulk Play Next")
+                            Icon(Icons.AutoMirrored.Filled.PlaylistPlay, contentDescription = "Bulk Play Next")
                         }
                         IconButton(onClick = { showMoveCopyDialog = true }) {
                             Icon(Icons.Default.Edit, contentDescription = "Move/Copy")

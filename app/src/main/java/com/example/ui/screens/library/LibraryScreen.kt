@@ -21,6 +21,8 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.PlaylistPlay
+import androidx.compose.material.icons.automirrored.filled.TrendingUp
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Backup
 import androidx.compose.material.icons.filled.CloudDownload
@@ -33,11 +35,9 @@ import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Link
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.OfflinePin
-import androidx.compose.material.icons.filled.PlaylistPlay
 import androidx.compose.material.icons.filled.PushPin
 import androidx.compose.material.icons.filled.Restore
 import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material.icons.filled.TrendingUp
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.DropdownMenu
@@ -219,8 +219,8 @@ fun LibraryScreen(
                 LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     val smartEntries = listOf(
                         Triple(SmartPlaylistType.RECENTLY_PLAYED, "Recently Played", Icons.Default.History to recentCount.size),
-                        Triple(SmartPlaylistType.MOST_PLAYED, "Most Played", Icons.Default.TrendingUp to mostCount.size),
-                        Triple(SmartPlaylistType.RECENTLY_ADDED, "Recently Added", Icons.Default.PlaylistPlay to addedCount.size),
+                        Triple(SmartPlaylistType.MOST_PLAYED, "Most Played", Icons.AutoMirrored.Filled.TrendingUp to mostCount.size),
+                        Triple(SmartPlaylistType.RECENTLY_ADDED, "Recently Added", Icons.AutoMirrored.Filled.PlaylistPlay to addedCount.size),
                         Triple(SmartPlaylistType.DOWNLOADED, "Downloaded", Icons.Default.CloudDownload to dlCount.size),
                         Triple(SmartPlaylistType.CACHED_OFFLINE, "Cached Offline", Icons.Default.OfflinePin to cachedCount.size),
                     )
@@ -548,7 +548,7 @@ fun PlaylistCoverThumbnail(
                 )
             }
             else -> {
-                Icon(Icons.Default.PlaylistPlay, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                Icon(Icons.AutoMirrored.Filled.PlaylistPlay, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
     }

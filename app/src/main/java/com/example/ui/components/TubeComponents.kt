@@ -24,13 +24,13 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.PlaylistAdd
+import androidx.compose.material.icons.automirrored.filled.PlaylistPlay
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.CloudDone
 import androidx.compose.material.icons.filled.CloudOff
 import androidx.compose.material.icons.filled.DownloadDone
 import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material.icons.filled.PlaylistAdd
-import androidx.compose.material.icons.filled.PlaylistPlay
 import androidx.compose.material.icons.filled.Queue
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Schedule
@@ -245,7 +245,7 @@ fun VideoCard(
                     onPlayNext?.let {
                         DropdownMenuItem(
                             text = { Text(stringResource(R.string.action_play_next)) },
-                            leadingIcon = { Icon(Icons.Default.PlaylistPlay, contentDescription = null) },
+                            leadingIcon = { Icon(Icons.AutoMirrored.Filled.PlaylistPlay, contentDescription = null) },
                             onClick = { menuExpanded = false; it() },
                         )
                     }
@@ -259,7 +259,7 @@ fun VideoCard(
                     onAddToPlaylist?.let {
                         DropdownMenuItem(
                             text = { Text(stringResource(R.string.action_add_to_playlist)) },
-                            leadingIcon = { Icon(Icons.Default.PlaylistAdd, contentDescription = null) },
+                            leadingIcon = { Icon(Icons.AutoMirrored.Filled.PlaylistAdd, contentDescription = null) },
                             onClick = { menuExpanded = false; it() },
                         )
                     }
