@@ -1,0 +1,54 @@
+<resources>
+    <string name="app_name">টিউব</string>
+    <string name="nav_home">হোম</string>
+    <string name="nav_trending">ট্রেন্ডিং</string>
+    <string name="nav_subscriptions">সাবস্ক্রিপশন</string>
+    <string name="nav_library">লাইব্রেরি</string>
+    <string name="nav_search">খুঁজুন</string>
+
+    <string name="search_hint">ভিডিও, চ্যানেল বা প্লেলিস্ট খুঁজুন…</string>
+    <string name="search_recent">সাম্প্রতিক অনুসন্ধান</string>
+
+    <string name="offline_banner_message">আপনি অফলাইনে আছেন। ক্যাশ ও ডাউনলোড করা ভিডিও দেখানো হচ্ছে।</string>
+    <string name="empty_offline_videos">অফলাইনে দেখার জন্য এখনো কোনো ক্যাশ বা ডাউনলোড করা ভিডিও নেই।</string>
+    <string name="empty_home_feed">ভিডিও লোড করতে রিফ্রেশ বোতামে ট্যাপ করুন।</string>
+    <string name="empty_subscriptions_title">কোনো সাবস্ক্রিপশন নেই</string>
+    <string name="empty_subscriptions_subtitle">যেকোনো চ্যানেল খুলে সাবস্ক্রাইব করুন এবং আপনার ফিড তৈরি করুন।</string>
+    <string name="empty_downloads">এখনো কোনো ডাউনলোড নেই</string>
+
+    <string name="badge_downloaded">ডাউনলোড করা</string>
+    <string name="badge_fully_cached">সম্পূর্ণ ক্যাশড</string>
+    <string name="badge_partially_cached">আংশিক ক্যাশড</string>
+
+    <string name="action_retry">আবার চেষ্টা করুন</string>
+    <string name="action_refresh">রিফ্রেশ</string>
+    <string name="action_clear">মুছুন</string>
+    <string name="action_clear_all">সব মুছুন</string>
+    <string name="action_remove">সরান</string>
+    <string name="action_create">তৈরি করুন</string>
+    <string name="action_done">সম্পন্ন</string>
+    <string name="action_play_next">পরে চালান</string>
+    <string name="action_add_to_queue">কিউতে যোগ করুন</string>
+    <string name="action_add_to_playlist">প্লেলিস্টে যোগ করুন</string>
+    <string name="action_watch_later">পরে দেখুন</string>
+    <string name="action_share">শেয়ার করুন</string>
+    <string name="action_play_all">সব চালান</string>
+    <string name="action_add_anyway">তবুও যোগ করুন</string>
+    <string name="action_skip_duplicates">ডুপ্লিকেট বাদ দিন</string>
+
+    <string name="playlist_new">নতুন প্লেলিস্ট</string>
+    <string name="playlist_name_hint">প্লেলিস্টের নাম</string>
+    <string name="duplicate_title">ইতিমধ্যেই প্লেলিস্টে আছে</string>
+
+    <string name="channel_title">চ্যানেল</string>
+    <string name="channel_subscribe">সাবস্ক্রাইব</string>
+    <string name="channel_subscribed">সাবস্ক্রাইবড</string>
+    <string name="channel_about">সম্পর্কে</string>
+
+    <string name="downloads_title">ডাউনলোডসমূহ</string>
+    <string name="storage_used">ব্যবহৃত স্টোরেজ</string>
+    <string name="settings_title">সেটিংস</string>
+
+    <string name="cd_back">পিছনে যান</string>
+    <string name="cd_more_options">আরও বিকল্প</string>
+</resources>
